@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111018">
+  <title>Koala Tapper — MVP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><div class="eyebrow">KOALA UNIVERSE</div><h1>KOALA <span>TAPPER</span></h1></div>
+      <div class="wallet"><small>МОНЕТЫ</small><b id="coins">100</b> 🪙</div>
+    </header>
+    <section class="hero panel">
+      <div class="hero-copy"><div class="eyebrow">ТВОЙ ГЕРОЙ</div><h2 id="heroName">Коала-новичок</h2>
+        <div class="level">Уровень <b id="level">1</b> · Опыт <b id="xp">0</b></div>
+        <div class="hero-stats"><span>❤️ <b id="hpStat">120</b></span><span>⚔️ <b id="atkStat">18</b></span><span>🛡️ <b id="defStat">8</b></span></div>
+      </div>
+      <div class="koala" aria-label="Коала-воин"><div class="ear left"></div><div class="ear right"></div><div class="head"><div class="eye e1"></div><div class="eye e2"></div><div class="nose"></div><div class="mouth"></div></div><div class="scarf"></div></div>
+    </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="battle">⚔️ Бой</button>
+      <button class="tab" data-tab="gear">🎒 Снаряжение</button>
+      <button class="tab" data-tab="profile">📊 Профиль</button>
+    </nav>
+    <section id="battle" class="view">
+      <div class="panel">
+        <div class="section-head"><h3>Арена</h3><span class="pill" id="energy">⚡ 10/10</span></div>
+        <p class="muted">Выбери режим и сразись с тренировочным противником.</p>
+        <div class="mode-grid">
+          <button class="mode selected" data-mode="casual"><b>Дуэль</b><small>Без рейтинга</small></button>
+          <button class="mode" data-mode="ranked"><b>Рейтинг</b><small>+/- очки</small></button>
+          <button class="mode" data-mode="pve"><b>PvE</b><small>Против монстра</small></button>
+        </div>
+        <button id="startFight" class="primary">НАЧАТЬ БОЙ</button>
+      </div>
+      <div id="fightPanel" class="panel hidden">
+        <div class="fight-title"><span>ТВОЙ ГЕРОЙ</span><span>ПРОТИВНИК</span></div>
+        <div class="fighters">
+          <div class="fighter"><div class="mini-koala">🐨</div><b>Коала</b><div class="hpbar"><i id="playerHpBar"></i></div><small id="playerHpText">120 / 120</small></div>
+          <div class="vs">VS</div>
+          <div class="fighter"><div class="mini-koala enemy">👹</div><b id="enemyName">Бандит</b><div class="hpbar"><i id="enemyHpBar"></i></div><small id="enemyHpText">100 / 100</small></div>
+        </div>
+        <div class="battle-log" id="battleLog">Бой начинается…</div>
+        <div class="fight-actions"><button id="speedBtn" class="secondary">Скорость ×1</button><button id="closeFight" class="secondary">Закрыть</button></div>
+      </div>
+      <div id="lootPanel" class="panel hidden">
+        <div class="section-head"><h3>🎁 Награда за бой</h3><span class="pill">Выбери 1 из 3</span></div>
+        <p class="muted">Можно забрать предмет или отказаться от всей добычи.</p>
+        <div id="lootChoices" class="loot-grid"></div>
+        <button id="skipLoot" class="secondary full">Отказаться от добычи</button>
+      </div>
+    </section>
+    <section id="gear" class="view hidden">
+      <div class="panel"><div class="section-head"><h3>Экипировка</h3><span class="pill">4 слота</span></div><div id="equipped" class="equipment-grid"></div></div>
+      <div class="panel"><div class="section-head"><h3>Инвентарь</h3><span class="pill" id="bagCount">0 предметов</span></div><div id="inventory" class="inventory-list"></div></div>
+    </section>
+    <section id="profile" class="view hidden">
+      <div class="panel"><h3>Статистика героя</h3><div id="profileStats" class="stat-list"></div></div>
+      <div class="panel"><h3>Как играть</h3><p class="muted">Выбирай режим, запускай автоматический бой, получай опыт и монеты. После каждого боя можно выбрать один предмет из трёх или отказаться от добычи. Экипируй найденные вещи — они меняют характеристики героя.</p></div>
+      <button id="resetGame" class="danger full">Сбросить прогресс</button>
+    </section>
+    <footer>KOALA TAPPER · ПРОТОТИП 0.1 · ПРОГРЕСС СОХРАНЯЕТСЯ В ЭТОМ БРАУЗЕРЕ</footer>
+  </main>
+  <script src="js/player.js"></script><script src="js/equipment.js"></script><script src="js/inventory.js"></script><script src="js/rewards.js"></script><script src="js/combat.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script><script src="js/main.js"></script>
+</body>
+</html>
